@@ -1,7 +1,12 @@
-patch:
-  engine/processors/@before 1: lua_processor@*mungyeong/mungyeong_hangul_speller
+# 各段由 recipe.yaml (第一代 plum) 和 patch.recipe.toml (plum 2) 分別引用.
+# 追加列表項時用 `@after last` 而不用 `+`: plum 2 會把各段併入 *.custom.yaml 的 patch, 屆時 `+` 會變爲覆蓋.
+
+moran:
   engine/translators/@before 2: reverse_lookup_translator@moran
-  engine/translators/@before 3: reverse_lookup_translator@mungyeong
   engine/filters/@before 1: lua_filter@*mkm/moran_aux_filter
   kagiroi/translator/input_mapping:
     - xform/^([^\x60]*)n$/$1ん$/
+
+mungyeong:
+  engine/processors/@before 1: lua_processor@*mungyeong/mungyeong_hangul_speller
+  engine/translators/@before 3: reverse_lookup_translator@mungyeong

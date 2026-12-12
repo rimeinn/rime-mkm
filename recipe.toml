@@ -1,0 +1,29 @@
+# 東風破² 配方. 與第一代 plum 的 mkm-packages.conf 對應, 修改時請保持同步.
+
+[recipe]
+id = "mkm"
+name = "MKM: 魔然・カギロイ・문경"
+description = "A set of CJK rime input schemas."
+dependencies = [
+  "rimeinn/rime-moran@{branch_moran}",
+  "rimeinn/rime-kagiroi@{branch_kagiroi}",
+  "rimeinn/rime-mungyeong@{branch_mungyeong}",
+  ":patch",
+]
+
+# 文件由 :patch 安裝
+[install]
+exclude = ["**"]
+
+# 不設 values 白名單, 以便指定任意分支
+[params.branch_moran]
+default = "trad"
+description = "魔然的分支: trad (傳承字) 或 simp (簡體字)"
+
+[params.branch_kagiroi]
+default = "main"
+description = "カギロイ的分支: main (詞庫以 dict.yaml 提供) 或 build (預編譯詞庫)"
+
+[params.branch_mungyeong]
+default = "main"
+description = "문경的分支"

@@ -5,17 +5,26 @@
 - 在「カギロイ」和「문경」 中，通過 `` ` `` 調用「魔然」中的自然碼輔碼，實現間接輔助篩選
 
 ### Installation
+#### 東風破² (plum 2)
+需要預先安裝 [rime-cli](https://github.com/lotem/rime-cli) 0.2.1 或以上版本，獲取 `rime` 命令
+
+```sh
+rime install --frontend auto --deploy rimeinn/rime-mkm
+```
+
+#### 第一代 plum
 需要預先安裝 [plum](https://github.com/rime/plum)，獲取 rime-install 工具
 
 ```sh
 bash rime-install rimeinn/rime-mkm/mkm-packages.conf
 ```
 
-或者在 [Release Page](https://github.com/rimeinn/rime-mkm/releases/tag/nightly) 選擇對應的 ZIP 包下載，解壓至 Rime 用戶目錄重新部署即可
+#### ZIP 包
+在 [Release Page](https://github.com/rimeinn/rime-mkm/releases/tag/nightly) 選擇對應的 ZIP 包下載，解壓至 Rime 用戶目錄重新部署即可
 
 
 ### Customization
-通過環境變量可以指定具體分支（moran 默認 trad， 其他默認 main）：
+通過配方參數（東風破²）或同名環境變量（第一代 plum）可以指定具體分支（moran 默認 trad， 其他默認 main）：
 
 - branch_moran
 - branch_kagiroi
@@ -24,6 +33,9 @@ bash rime-install rimeinn/rime-mkm/mkm-packages.conf
 #### Usage Example:
 使用簡體版魔然：
 ```sh
+# 東風破²
+rime install --frontend auto --deploy rimeinn/rime-mkm branch_moran=simp
+# 第一代 plum
 branch_moran=simp bash rime-install rimeinn/rime-mkm/mkm-packages.conf
 ```
 
