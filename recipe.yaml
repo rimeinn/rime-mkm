@@ -14,14 +14,11 @@ patch_files:
     alphabet/3_dan/alphabet: "-qwertyuiopasdfghjkl;zxcvbnm\x60"
     alphabet/3_dan_hira/alphabet: "ょぁぃぅぇぉあいうえおかきくけこがぎぐげごさしすせそざじずぜぞたちつてとだぢづでどなにぬねのはひふへほばびぶべぼぱぴぷぺぽまみむめもやゆよらりるれろわゐ𛄟ゑをんゃっゕゖーゅabcdefghijklmnopqrstuvwxyz-;\x60"
   moran.schema.yaml:
-    - moran.mkm:/kagiroi
-    - moran.mkm:/mungyeong
+    - moran.mkm:/patch
     - moran.custom:/patch?
   kagiroi.schema.yaml:
-    - kagiroi.mkm:/moran
-    - kagiroi.mkm:/mungyeong
+    - kagiroi.mkm:/patch
     - kagiroi.custom:/patch?
   mungyeong.schema.yaml:
-    - mungyeong.mkm:/kagiroi
-    - mungyeong.mkm:/moran
+    - mungyeong.mkm:/patch
     - mungyeong.custom:/patch?

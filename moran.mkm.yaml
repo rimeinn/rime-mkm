@@ -1,11 +1,13 @@
-# 各段由 recipe.yaml (第一代 plum) 和 patch.recipe.toml (plum 2) 分別引用.
-# 追加列表項時用 `@after last` 而不用 `+`: plum 2 會把各段併入 *.custom.yaml 的 patch, 屆時 `+` 會變爲覆蓋.
-
-kagiroi:
+# 不用 `/+`: 用戶若也對同一列表用 `/+`, 方案原有的列表項會丟失.
+patch:
   schema/dependencies/@after last: kagiroi
-  engine/processors/@before 3: lua_processor@*kagiroi/kagiroi_kana_speller
+  schema/dependencies/@next: mungyeong
   engine/segmentors/@before 6: affix_segmentor@kagiroi
+  engine/processors/@before 3: lua_processor@*kagiroi/kagiroi_kana_speller
+  engine/segmentors/@before 7: affix_segmentor@mungyeong
+  engine/processors/@before 4: lua_processor@*mungyeong/mungyeong_hangul_speller
   engine/translators/@after last: lua_translator@*kagiroi/kagiroi_translator
+  engine/translators/@next: lua_translator@*mungyeong/mungyeong_translator
   kagiroi:
     prefix: ok
     tips: 〔カギロイ〕
@@ -13,16 +15,10 @@ kagiroi:
     layout: romaji
     speller:
       __include: kagiroi:/alphabet/3_dan
-  recognizer/patterns/kagiroi: '^(?:ok|\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC)(?:\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC|[a-z\-;])*$'
-
-mungyeong:
-  schema/dependencies/@next: mungyeong
-  engine/processors/@before 4: lua_processor@*mungyeong/mungyeong_hangul_speller
-  engine/segmentors/@before 7: affix_segmentor@mungyeong
-  engine/translators/@next: lua_translator@*mungyeong/mungyeong_translator
   mungyeong:
     prefix: om
     tips: 〔문경〕
     tag: mungyeong
     layout: dubeolsik
+  recognizer/patterns/kagiroi: '^(?:ok|\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC)(?:\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC|[a-z\-;])*$'
   recognizer/patterns/mungyeong: '^(?:om|(?:\xEA[\xB0-\xBF]|\xEB[\x80-\xBF]|\xEC[\x80-\xBF]|\xED[\x80-\x9D])[\x80-\xBF]|\xED\x9E[\x80-\xA3]|\xE3\x84[\xB1-\xBF]|\xE3\x85[\x80-\xA3])(?:(?:(?:\xEA[\xB0-\xBF]|\xEB[\x80-\xBF]|\xEC[\x80-\xBF]|\xED[\x80-\x9D])[\x80-\xBF]|\xED\x9E[\x80-\xA3]|\xE3\x84[\xB1-\xBF]|\xE3\x85[\x80-\xA3])|[a-zA-Z])*$'

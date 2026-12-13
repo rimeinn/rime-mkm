@@ -6,7 +6,7 @@
 
 ### Installation
 #### 東風破² (plum 2)
-需要預先安裝 [rime-cli](https://github.com/lotem/rime-cli) 0.2.1 或以上版本，獲取 `rime` 命令
+需要預先安裝 [rime-cli](https://github.com/lotem/rime-cli) 0.2.2 或以上版本，獲取 `rime` 命令
 
 ```sh
 rime install --frontend auto --deploy rimeinn/rime-mkm
